@@ -1,0 +1,17 @@
+{
+  "name": "pattern-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Worker d'analyse d'echecs (Stockfish natif) pour le module Pattern : prend un PGN, renvoie ACPL et gaffes.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "chess.js": "^1.0.0"
+  }
+}
