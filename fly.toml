@@ -1,20 +1,20 @@
-# Configuration Fly.io pour le worker Pattern.
-# Pas de ligne "app" volontairement : Fly utilise le nom defini au moment du deploiement
-# (formulaire du dashboard, ou "fly launch" en CLI).
+# fly.toml app configuration file generated for pattern-f4xiva on 2026-06-09T10:28:13Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-primary_region = "cdg"
+app = 'pattern-f4xiva'
+primary_region = 'cdg'
 
 [build]
 
 [http_service]
   internal_port = 8080
   force_https = true
-  # Scale-to-zero : la machine s'arrete quand elle est inactive (cout proche de zero),
-  # et redemarre automatiquement au prochain appel. Parfait pour un lot mensuel.
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "512mb"
+  size = 'shared-cpu-1x'
+  memory = '512mb'
