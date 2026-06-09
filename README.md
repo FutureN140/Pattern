@@ -7,17 +7,17 @@ On lui envoie le PGN d'une partie, il renvoie les faits moteur : ACPL, ACPL par 
 nombre d'imprecisions / erreurs / gaffes, et les 5 pires coups. n8n l'appellera une fois
 par partie (40 appels par lot). Stockfish produit les chiffres, Claude commentera ensuite.
 
-## Endpoint
+## Endpoints
 
-`POST /analyze`
+En-tete optionnel `x-api-key: <ta cle>` sur les deux POST si tu definis la variable `API_KEY`.
 
-Corps JSON :
+Par defaut le temps est borne par coup (`movetime`, 30 ms) pour rester rapide sur un CPU partage.
+On peut forcer `depth` a la place (plus lent mais deterministe).
+
+### `POST /analyze` (une partie)
 ```json
-{ "pgn": "<PGN complet de la partie>", "username": "Predator140", "depth": 12 }
+{ "pgn": "<PGN complet>", "username": "Predator140", "movetime": 30 }
 ```
-
-En-tete optionnel `x-api-key: <ta cle>` si tu definis la variable `API_KEY`.
-
 Reponse :
 ```json
 {
@@ -28,12 +28,22 @@ Reponse :
   "comptes": { "imprecisions": 5, "erreurs": 3, "gaffes": 2 },
   "piresCoups": [
     { "moveNumber": 24, "san": "Qxb2", "evalAvant": 120, "evalApres": -350, "perteCp": 470, "type": "gaffe", "phase": "milieu" }
-  ],
-  "profondeur": 12
+  ]
 }
 ```
 
+### `POST /analyze-batch` (tout un lot, recommande pour n8n)
+```json
+{ "games": [ { "pgn": "<PGN 1>" }, { "pgn": "<PGN 2>" } ], "username": "Predator140", "movetime": 30 }
+```
+Reponse : `{ "count": N, "results": [ { "idx": 0, "couleur": ..., "acpl": ..., ... }, { "idx": 1, "error": "..." } ] }`.
+Une partie qui echoue n'interrompt pas le lot (elle ressort avec un champ `error`).
+
 `GET /health` renvoie `{ "ok": true, "engineUp": true }`.
+
+## Variables d'environnement (rappel)
+
+`DEFAULT_MOVETIME` (defaut 30) controle le temps par position en millisecondes.
 
 ## Variables d'environnement
 
